@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111b">
+  <title>Mina Fraiz — Personal Profile</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0b111b;
+      --panel: #101925;
+      --panel-soft: #141f2d;
+      --ink: #f3f5f8;
+      --muted: #9ba9b9;
+      --subtle: #697a8e;
+      --line: rgba(173, 195, 220, .16);
+      --line-strong: rgba(173, 195, 220, .28);
+      --accent: #8ec9f0;
+      --accent-ink: #111c28;
+      --tag: rgba(142, 201, 240, .08);
+      --glow: rgba(57, 115, 175, .17);
+      --shadow: rgba(0, 0, 0, .34);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --page: #e9edf1;
+      --panel: #f8fafb;
+      --panel-soft: #eef3f7;
+      --ink: #152332;
+      --muted: #506273;
+      --subtle: #6b7d8d;
+      --line: rgba(28, 51, 72, .14);
+      --line-strong: rgba(28, 51, 72, .24);
+      --accent: #24658e;
+      --accent-ink: #f7fbff;
+      --tag: rgba(36, 101, 142, .07);
+      --glow: rgba(94, 159, 205, .15);
+      --shadow: rgba(29, 48, 67, .12);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--page); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(16px, 4vw, 54px);
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 72% 40%, var(--glow), transparent 42%),
+        radial-gradient(ellipse at 8% 100%, rgba(50, 78, 111, .08), transparent 38%),
+        var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .22s ease, color .22s ease;
+    }
+    .portfolio {
+      width: min(100%, 1120px);
+      position: relative;
+      isolation: isolate;
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--panel) 94%, transparent), var(--panel));
+      box-shadow: 0 36px 100px var(--shadow);
+    }
+    .portfolio::before, .portfolio::after { position: absolute; z-index: -1; content: ""; pointer-events: none; }
+    .portfolio::before { inset: 8px; border: 1px solid var(--line); }
+    .portfolio::after {
+      width: 34%; height: 1px; top: 8px; right: 8%;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: .65;
+    }
+    .inner { padding: clamp(26px, 5.8vw, 68px); }
+    .topbar { min-height: 42px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .mark { display: inline-flex; align-items: center; gap: 11px; color: var(--muted); font-size: .67rem; font-weight: 720; letter-spacing: .2em; text-transform: uppercase; }
+    .mark-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--tag); }
+    .theme-toggle {
+      min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 13px; border: 1px solid var(--line-strong); border-radius: 2px;
+      background: transparent; color: var(--ink); font: inherit; font-size: .74rem; font-weight: 650;
+      cursor: pointer; transition: background-color .18s ease, border-color .18s ease;
+    }
+    .theme-toggle:hover { background: var(--tag); border-color: var(--accent); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .icon { width: 16px; height: 16px; flex: 0 0 auto; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+      align-items: center;
+      gap: clamp(42px, 7vw, 96px);
+      padding: clamp(54px, 9vw, 112px) 0 clamp(46px, 7vw, 78px);
+    }
+    .intro { min-width: 0; }
+    .role-label { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--accent); font-size: .69rem; font-weight: 760; letter-spacing: .19em; line-height: 1.5; text-transform: uppercase; }
+    .role-label::before { width: 29px; height: 1px; background: currentColor; content: ""; }
+    h1 {
+      max-width: 690px; margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4.2rem, 9vw, 8rem);
+      font-weight: 500; letter-spacing: -.075em; line-height: .88;
+      overflow-wrap: anywhere;
+    }
+    .title-accent { color: var(--accent); }
+    .tagline { max-width: 440px; margin: 27px 0 0; color: var(--muted); font-size: clamp(.98rem, 1.5vw, 1.12rem); line-height: 1.8; }
+    .skills { margin-top: 34px; }
+    .section-label { margin: 0 0 13px; color: var(--subtle); font-size: .62rem; font-weight: 730; letter-spacing: .18em; text-transform: uppercase; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill {
+      min-height: 34px; display: inline-flex; align-items: center; padding: 6px 11px;
+      border: 1px solid var(--line); background: var(--tag); color: var(--ink);
+      font-size: .75rem; font-weight: 570; letter-spacing: .015em; line-height: 1.3;
+    }
+    .contact { margin-top: 38px; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
+    .email { min-width: 0; color: var(--muted); font-size: .88rem; font-weight: 550; line-height: 1.5; overflow-wrap: anywhere; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
+    .email:hover { color: var(--accent); }
+    .copy-button {
+      min-height: 46px; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 16px; border: 1px solid var(--accent); border-radius: 2px;
+      background: var(--accent); color: var(--accent-ink); font: inherit; font-size: .76rem; font-weight: 760;
+      letter-spacing: .035em; cursor: pointer; transition: filter .18s ease, transform .18s ease;
+    }
+    .copy-button:hover { filter: brightness(1.1); }
+    .copy-button:active { transform: translateY(1px); }
+    .status { min-height: 1.25em; margin: 10px 0 0; color: var(--accent); font-size: .76rem; font-weight: 620; line-height: 1.5; }
+    .portrait-wrap { min-width: 0; display: grid; justify-items: center; position: relative; }
+    .portrait-wrap::before {
+      width: min(100%, 440px); aspect-ratio: 1; position: absolute; top: 50%; left: 50%; z-index: -1;
+      border: 1px solid var(--line); border-radius: 50%; content: ""; transform: translate(-50%, -50%) scale(1.12);
+    }
+    .portrait {
+      width: min(100%, 390px); aspect-ratio: 1; position: relative; display: grid; place-items: center;
+      overflow: hidden; border: 1px solid var(--line-strong); border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 39%, color-mix(in srgb, var(--accent) 17%, var(--panel-soft)) 0 18%, transparent 18.5%),
+        radial-gradient(ellipse at 50% 98%, color-mix(in srgb, var(--accent) 16%, var(--panel)) 0 34%, transparent 34.5%),
+        radial-gradient(circle at 50% 43%, var(--panel-soft), var(--panel) 67%);
+      box-shadow: inset 0 0 70px rgba(52, 104, 150, .09), 0 22px 64px var(--shadow);
+    }
+    .portrait::before {
+      width: 42%; height: 56%; position: absolute; left: 29%; bottom: -11%;
+      border: 1px solid var(--line); border-radius: 50% 50% 14% 14% / 34% 34% 8% 8%;
+      background: linear-gradient(155deg, color-mix(in srgb, var(--accent) 16%, var(--panel-soft)), var(--panel));
+      content: "";
+    }
+    .portrait::after {
+      width: 25%; aspect-ratio: 1; position: absolute; left: 37.5%; top: 23%;
+      border: 1px solid var(--line-strong); border-radius: 50%;
+      background: radial-gradient(circle at 40% 34%, color-mix(in srgb, var(--accent) 22%, var(--panel-soft)), var(--panel-soft) 72%);
+      content: "";
+    }
+    .portrait-initials { z-index: 1; align-self: end; margin-bottom: 12%; color: var(--ink); font-family: Georgia, serif; font-size: clamp(1.1rem, 2.6vw, 1.6rem); font-style: italic; letter-spacing: .04em; opacity: .78; }
+    .portrait-caption { position: absolute; right: -4px; bottom: 7%; padding: 10px 13px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--muted); font-size: .61rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .footer { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); color: var(--subtle); font-size: .63rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+    .footer span:last-child { color: var(--muted); text-align: right; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 50px; padding: 66px 0 48px; }
+      .intro { order: 2; }
+      .portrait-wrap { order: 1; }
+      .portrait { width: min(68vw, 330px); }
+      .portrait-wrap::before { width: min(68vw, 370px); }
+      h1 { font-size: clamp(4.25rem, 14vw, 7rem); }
+      .tagline { max-width: 570px; }
+    }
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .portfolio::before { inset: 5px; }
+      .inner { padding: 22px 20px; }
+      .hero { gap: 42px; padding: 50px 0 38px; }
+      h1 { font-size: clamp(3.8rem, 15vw, 5rem); }
+      .role-label { margin-bottom: 19px; font-size: .62rem; letter-spacing: .15em; }
+      .tagline { margin-top: 21px; font-size: .95rem; line-height: 1.7; }
+      .skills { margin-top: 27px; }
+      .contact { margin-top: 30px; }
+      .portrait { width: min(70vw, 290px); }
+      .portrait-wrap::before { width: min(70vw, 330px); }
+      .portrait-caption { right: 0; }
+      .footer { padding: 12px 0; align-items: flex-start; flex-direction: column; gap: 6px; font-size: .58rem; }
+      .footer span:last-child { text-align: left; }
+    }
+    @media (max-width: 375px) {
+      body { padding: 8px; }
+      .inner { padding: 18px 16px; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .theme-toggle { min-height: 38px; }
+      .hero { gap: 36px; padding-top: 40px; }
+      h1 { font-size: clamp(3.35rem, 17vw, 4rem); }
+      .role-label { font-size: .58rem; letter-spacing: .12em; }
+      .skill-list { gap: 6px; }
+      .skill { padding-inline: 9px; font-size: .71rem; }
+      .contact-row { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .copy-button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="portfolio" aria-labelledby="profile-name">
+    <div class="inner">
+      <header class="topbar">
+        <div class="mark"><span class="mark-dot" aria-hidden="true"></span><span>Personal profile</span></div>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/><path d="M16 3v3m-1.5-1.5h3"/></svg>
+          <span id="theme-label">Dark theme</span>
+        </button>
+      </header>
+      <section class="hero" aria-label="Developer introduction">
+        <div class="intro">
+          <p class="role-label">Software engineer</p>
+          <h1 id="profile-name">Mina <span class="title-accent">Fraiz.</span></h1>
+          <p class="tagline">Full-Stack Software Engineer with 5+ years of experience designing, building, and delivering end-to-end features.</p>
+          <section class="skills" aria-labelledby="skills-heading">
+            <h2 class="section-label" id="skills-heading">Technical skills</h2>
+            <div class="skill-list">
+              <span class="skill">JavaScript</span>
+              <span class="skill">Python</span>
+              <span class="skill">React</span>
+            </div>
+          </section>
+          <section class="contact" aria-labelledby="contact-heading">
+            <h2 class="section-label" id="contact-heading">Start a conversation</h2>
+            <div class="contact-row">
+              <a class="email" id="profile-email" href="mailto:mina.fraize@gmail.com">mina.fraize@gmail.com</a>
+              <button class="copy-button" id="copy-email" type="button" aria-describedby="copy-status">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                <span>Copy email</span>
+              </button>
+            </div>
+            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+        <div class="portrait-wrap" aria-label="Portrait placeholder">
+          <div class="portrait" role="img" aria-label="Abstract circular avatar placeholder with initials MF">
+            <span class="portrait-initials" aria-hidden="true">MF</span>
+          </div>
+          <span class="portrait-caption">Profile / 001</span>
+        </div>
+      </section>
+      <footer class="footer"><span>Personal profile</span><span>Thanks for stopping by</span></footer>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.querySelector('#theme-toggle');
+      const themeLabel = document.querySelector('#theme-label');
+      const emailLink = document.querySelector('#profile-email');
+      const copyButton = document.querySelector('#copy-email');
+      const copyStatus = document.querySelector('#copy-status');
+      const themeKey = 'profile-theme';
+
+      function readTheme() {
+        try { return window.localStorage.getItem(themeKey); }
+        catch { return null; }
+      }
+      function saveTheme(theme) {
+        try { window.localStorage.setItem(themeKey, theme); }
+        catch { /* Theme remains active for this page view when storage is unavailable. */ }
+      }
+      function updateThemeControl() {
+        const dark = root.dataset.theme !== 'light';
+        themeLabel.textContent = dark ? 'Dark theme' : 'Light theme';
+        themeButton.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+        themeButton.setAttribute('aria-pressed', String(dark));
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#0b111b' : '#e9edf1';
+      }
+      const savedTheme = readTheme();
+      if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+      updateThemeControl();
+      themeButton.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        root.dataset.theme = nextTheme;
+        saveTheme(nextTheme);
+        updateThemeControl();
+      });
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('Clipboard copy was blocked');
+      }
+      copyButton.addEventListener('click', async () => {
+        copyStatus.textContent = '';
+        try {
+          await copyText(emailLink.textContent.trim());
+          copyStatus.textContent = 'Email copied!';
+        } catch {
+          copyStatus.textContent = 'Could not copy automatically. Select the email address to copy it.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
